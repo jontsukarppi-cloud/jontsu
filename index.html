@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jontsu's BGL store</title>
+
+  <link rel="icon" type="image/png" href="8182-bgl.png">
+</head>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #050b17;
+      font-family: "Montserrat", sans-serif;
+      color: white;
+    }
+
+    .grid {
+      position: fixed;
+      inset: 0;
+      background-image: linear-gradient(rgba(0, 140, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 140, 255, 0.08) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.5;
+    }
+
+    .glow {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(0, 140, 255, 0.18), transparent 60%);
+    }
+
+    /* STOCK */
+    .stock {
+      position: relative;
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(0, 140, 255, 0.12);
+      border: 1px solid rgba(0, 140, 255, 0.25);
+      font-size: 13px;
+      color: #7dd3fc;
+      transition: all 0.25s ease;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .stock:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 15px 30px rgba(0, 140, 255, 0.25);
+    }
+
+    .pulse-dot {
+      animation: pulse 2.2s infinite;
+      display: inline-flex;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1); opacity: 0.85; }
+    }
+
+    /* TITLE */
+    .title {
+      font-size: 90px;
+      font-weight: 900;
+      text-align: center;
+      line-height: 0.9;
+    }
+
+    .title .name {
+      color: #e5e7eb;
+    }
+
+    .title .store {
+      background: linear-gradient(270deg, #2ea0ff, #5cc8ff, #1a6dff, #7dd3fc);
+      background-size: 800% 800%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientMove 6s ease infinite;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .center {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .desc {
+      max-width: 600px;
+      color: #9fb7d1;
+      font-size: 15px;
+      margin-top: 18px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .primary,
+    .secondary {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      transform: translateY(0);
+      user-select: none;
+      overflow: hidden;
+      position: relative;
+      text-decoration: none;
+    }
+
+    .primary {
+      background: linear-gradient(135deg, #1f8fff, #0b5ed7);
+      color: white;
+      font-weight: 700;
+    }
+
+    .secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      color: #cfe6ff;
+    }
+
+    .primary:hover,
+    .secondary:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 15px 35px rgba(0, 140, 255, 0.25);
+    }
+
+    .secondary:hover {
+      border-color: rgba(0, 140, 255, 0.4);
+    }
+
+    /* ===================== */
+    /* FALLING BGL EFFECT    */
+    /* ===================== */
+
+    .bgl {
+      position: fixed;
+      top: -120px;
+      width: 90px;
+      height: 90px;
+      image-rendering: pixelated;
+      filter:
+        drop-shadow(0 0 12px #00cfff)
+        drop-shadow(0 0 25px #008cff);
+      pointer-events: none;
+      user-select: none;
+      animation: fall linear infinite;
+      z-index: 1;
+    }
+
+    .b1 { left: 10%; animation-duration: 6s; animation-delay: 0s; }
+    .b2 { left: 35%; animation-duration: 8s; animation-delay: 2s; }
+    .b3 { left: 60%; animation-duration: 7s; animation-delay: 1s; }
+    .b4 { left: 85%; animation-duration: 9s; animation-delay: 3s; }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-150px);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="grid"></div>
+  <div class="glow"></div>
+
+  <!-- FALLING BGLs -->
+  <img src="8182-bgl.png" class="bgl b1" />
+  <img src="8182-bgl.png" class="bgl b2" />
+  <img src="8182-bgl.png" class="bgl b3" />
+  <img src="8182-bgl.png" class="bgl b4" />
+
+  <div class="center">
+
+    <div class="stock">
+      <span class="pulse-dot">🟢</span>
+      Live stock:
+      <img src="8182-bgl.png" style="width:20px;height:20px;image-rendering:pixelated;" />
+      <span>0</span>
+    </div>
+
+    <h1 class="title">
+      <span class="name">Jontsu's</span><br />
+      <span class="store">BGL Store</span>
+    </h1>
+
+    <div class="desc">
+      Cheapest BGLs you can find in the market. We always try to sell lower than other sellers.
+    </div>
+
+    <div class="buttons">
+
+      <div class="primary">
+        <img src="8182-bgl.png" style="width:18px;height:18px;image-rendering:pixelated;" />
+        = 1.2€
+      </div>
+
+      <a class="secondary"
+   href="https://discord.com/users/523536607106695168"
+   target="_blank"
+   rel="noopener noreferrer">
+  <img src="discordlogo.webp" style="width:18px;height:18px;" />
+  Contact here now
+</a>  
+    </div>
+
+  </div>
+
+</body>
+</html>
